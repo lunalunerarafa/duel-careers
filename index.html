@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Careers | Duel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*game*/
+:root{--bg:#0a0f24;--surface:#0f1633;--ink:#fff;--body:#c8cde8;--dim:#9aa3c7;
+--rule:rgba(139,146,255,.2);--link:#8b92ff;--accent:#5b63ff;
+--sans:"IBM Plex Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+a:hover{color:#c6cbf5}
+:focus-visible{outline:2px solid #8b92ff;outline-offset:3px}
+.col{max-width:700px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--rule)}
+header .col{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:15px;color:var(--ink)}
+.brand:hover{color:var(--ink)}
+.brand img{width:20px;height:20px;display:block}
+.brand span{color:var(--dim);font-weight:400}
+header nav{display:flex;gap:22px;font-size:15px}
+header nav a{color:var(--dim);text-decoration:none}
+header nav a:hover{color:var(--ink);text-decoration:underline}
+main{padding:48px 0 16px}
+h1{font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-bottom:16px;color:var(--ink)}
+.lede{font-size:17px;line-height:1.65;color:var(--body)}.lede + .lede{margin-top:16px}
+.gintro{margin:52px 0 20px}
+.call{margin-top:28px;padding:2px 0 2px 18px;border-left:2px solid var(--accent)}
+.call p{font-size:16px;line-height:1.6;color:var(--body)}
+.call p + p{margin-top:8px}
+.mono{font-family:var(--sans);font-weight:500;color:var(--link)}
+a.mono{text-decoration:underline;text-underline-offset:3px}
+h2{font-size:13px;font-weight:500;color:var(--dim);margin:44px 0 0;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+details{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0}
+summary::-webkit-details-marker{display:none}
+summary .t{font-weight:500;font-size:16px;position:relative;padding-left:18px;color:var(--ink)}
+summary .t::before{content:"+";position:absolute;left:0;top:0;color:var(--dim);font-family:var(--mono)}
+details[open] summary .t::before{content:"\2212"}
+summary .c{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:500;font-size:15px;color:#d0d4ea;white-space:nowrap}
+summary:hover .t{text-decoration:underline;text-underline-offset:3px}
+.body{padding:0 0 18px 18px;color:var(--body);font-size:15.5px;line-height:1.65;max-width:620px}
+.body .tags{margin-top:8px;color:var(--dim);font-size:14px}
+
+
+/* crash game v5 (Duel navy, mobile first) */
+.game{margin:0;--navy0:#0a0f24;--navy1:#0f1633;--line:#5b63ff;--line2:#8b92ff;--green:#34d889;--red:#ff5c73;--mute:#8b93b8;--gf:"Outfit","Avenir Next","Century Gothic","Segoe UI",sans-serif;background:var(--bg)}
+.dk{background:transparent;color:#eef0ff;padding:14px 0 36px;font-family:var(--gf);position:relative}
+.panel{background:var(--navy1);border-radius:16px;padding:14px 16px 16px;position:relative;transition:box-shadow .9s ease}
+.panel.glow{box-shadow:0 0 0 1px rgba(91,99,255,.55),0 0 38px rgba(91,99,255,.28)}
+.panel.shake{animation:pshake .34s linear}
+@keyframes pshake{0%,100%{transform:translateX(0)}18%{transform:translateX(-5px)}38%{transform:translateX(4px)}58%{transform:translateX(-3px)}78%{transform:translateX(2px)}}
+.hist{display:flex;gap:16px;height:20px;align-items:center;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.hist .hint{font-weight:500;color:var(--mute);font-size:13px}
+.hist .h{color:var(--mute)}
+.hist .h.hi{color:var(--green)}.hist .h.hot{color:#7dffc0}
+.hist .h.in{animation:slidein .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes slidein{from{opacity:0;transform:translateX(-14px)}to{opacity:1}}
+.lab{text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;height:16px;line-height:16px;color:var(--mute)}
+.lab.top{margin-top:12px}
+.lab.top.crash{color:var(--red)}
+.lab.top.ready{color:#8b92ff}
+.num{text-align:center;font-weight:800;font-size:76px;line-height:1;height:80px;letter-spacing:-.025em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;color:#fff;transition:color .18s,text-shadow .35s cubic-bezier(.2,.8,.3,1);transform-origin:50% 60%;text-shadow:0 0 calc(var(--glow,0)*26px) rgba(139,146,255,calc(var(--glow,0)*.7))}
+.num .nv{display:inline-block;transform:scale(var(--ns,1));transform-origin:50% 60%;transition:transform .4s cubic-bezier(.2,.8,.3,1)}
+.num small{font-size:.52em;font-weight:700;letter-spacing:0;margin-left:3px;opacity:.55}
+.num.idle{color:#a9b1ee;text-shadow:none}
+.num.crash{color:var(--red);text-shadow:0 0 18px rgba(255,92,115,.35)}
+.num.won{color:var(--green);text-shadow:0 0 22px rgba(52,216,137,.6)}
+.num.pop{animation:pop .28s cubic-bezier(.2,.9,.3,1.4)}
+.num.shake{animation:nshake .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes nshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.graph{position:relative;height:150px;margin-top:16px}
+.plane{position:absolute;left:0;top:0;width:48px;height:33px;margin:-17px 0 0 -24px;pointer-events:none;opacity:0;transition:opacity .28s ease;will-change:transform,opacity;z-index:2}
+.plane.on{opacity:1}.plane.dim{opacity:.8}
+.plane img{display:block;width:100%;height:100%;-webkit-user-drag:none;filter:drop-shadow(0 3px 4px rgba(3,6,20,.65)) drop-shadow(0 0 9px rgba(91,99,255,.28))}
+.plane.bob img{animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1.6deg)}}
+.plane.out{transition:opacity .12s ease}
+.plane.fade{transition:opacity .3s ease}
+.cash-tag{position:absolute;left:0;top:0;z-index:3;padding:2px 7px;border-radius:99px;background:var(--green);color:#06231a;font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0;line-height:1.25;white-space:nowrap;pointer-events:none;opacity:0;transform:translate3d(-999px,0,0);box-shadow:0 1px 3px rgba(3,6,20,.4);will-change:transform,opacity;transition:opacity .18s ease}
+.cash-tag.on{opacity:1;animation:tagping .4s cubic-bezier(.2,.8,.3,1)}@keyframes tagping{0%{opacity:0;box-shadow:0 0 0 0 rgba(52,216,137,.55)}45%{opacity:1;box-shadow:0 0 0 7px rgba(52,216,137,0)}100%{opacity:1;box-shadow:0 1px 3px rgba(3,6,20,.4)}}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.meta{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:10px;height:22px;font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.meta b{color:#c6cbf5;font-weight:700;margin-left:6px;display:inline-block;transition:color .2s}
+.meta .run.snap b{color:var(--red);animation:pop .3s cubic-bezier(.2,.9,.3,1.4)}
+.meta .run.up b{color:var(--green);animation:pop .3s cubic-bezier(.2,.9,.3,1.4)}
+.meta .best.up b{color:#fff;animation:pop .45s cubic-bezier(.2,.9,.3,1.5);text-shadow:0 0 14px rgba(139,146,255,.9)}
+.nb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--line);padding:4px 9px;border-radius:99px;opacity:0;pointer-events:none}
+.nb.on{animation:nb 1.6s ease forwards}
+@keyframes nb{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+.go{display:flex;align-items:center;justify-content:center;width:100%;height:60px;margin-top:12px;border:0;border-radius:10px;font:inherit;font-size:20px;font-weight:700;letter-spacing:.005em;cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,#5b64ff,#4350ef);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 0 #2a31a6,0 10px 18px -6px rgba(67,80,239,.55);
+  transition:transform .1s,box-shadow .1s,background .2s,opacity .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.go:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 #2a31a6,0 4px 8px -4px rgba(67,80,239,.55)}
+.go.cash{color:#06231a;background:linear-gradient(180deg,#4ff0a3,#26cc7c);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 0 #11794b,0 10px 18px -6px rgba(52,216,137,.5)}
+.go.cash:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 #11794b,0 4px 8px -4px rgba(52,216,137,.5)}
+.go.idle{animation:breath 2.6s ease-in-out infinite}
+@keyframes breath{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 0 #2a31a6,0 10px 18px -6px rgba(67,80,239,.55)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 0 #2a31a6,0 10px 22px -4px rgba(67,80,239,.8),0 0 22px 1px rgba(91,99,255,.4)}}
+.go.wait{opacity:.5;animation:none}
+.go:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.payoff{margin-top:16px;height:44px;font-size:15px;font-weight:500;line-height:1.45;color:#dfe2ff;text-align:center;opacity:0;visibility:hidden;transition:opacity .7s cubic-bezier(.2,.8,.3,1),visibility 0s .7s}
+.payoff.show{opacity:1;visibility:visible;transition:opacity .7s cubic-bezier(.2,.8,.3,1);text-shadow:0 0 18px rgba(139,146,255,.55)}
+.payoff a{color:#fff;font-weight:700;text-underline-offset:3px}
+@media (min-width:601px){
+  .dk{padding:16px 0 48px}
+  .panel{padding:18px 22px 22px}
+  .num{font-size:96px;height:100px}
+  .graph{height:190px}
+  .plane{width:60px;height:41px;margin:-21px 0 0 -30px}
+  .cash-tag{font-size:12px;padding:3px 8px}
+  .go{max-width:460px;margin:14px auto 0;height:62px}
+  .payoff{height:28px}
+}
+@media (prefers-reduced-motion:reduce){.cash-tag{transition:none;animation:none}.plane.bob img{animation:none}.num.pop,.num.shake,.panel.shake,.hist .h.in,.nb.on,.meta .run.snap b,.meta .run.up b,.meta .best.up b,.go.idle,.num .nv{animation:none;transition:none}.nb.on{opacity:1}.go,.num,.panel{transition:none}.go.idle{animation:none}}
+@media (max-width:600px){
+  .col{padding:0 20px}
+  main{padding:36px 0 8px}
+  h1{font-size:26px}
+  .lede{font-size:16px}
+  .call{padding-left:14px}
+  summary .t{padding-left:16px}
+  .body{padding-left:16px}
+}
+</style>
+</head>
+<body>
+<header><div class="col">
+  <a class="brand" href="https://duel.com"><img src="duel-mark.png" alt="">Duel <span>/ Careers</span></a>
+  <nav><a href="https://duel.com/wtf-duel">wtf-duel</a></nav>
+</div></header>
+
+<main><div class="col">
+  <h1>Hiring at Duel</h1>
+  <p class="lede">Gambling should be entertainment, a thrill, and a fair shot. Pulling that off takes real builders, so we care way more about what you've made than your CV.</p>
+  <p class="lede">If you've ever lost a weekend to building something purely for the love of the game, send your work to <a class="mono" href="mailto:jobs@duel.com">jobs@duel.com</a>. You're one of us.</p>
+
+  <h2>Open roles</h2>
+
+  <details open><summary><span class="t">Marketing Guy / Head of Marketing</span><span class="c">$100k-1m+</span></summary>
+  <div class="body">Looking for a non-boomer marketing guy to lead and scale Duel's marketing. Clipping program, ads, messaging, email campaigns, socials, guerilla marketing ideas. Creative mind and ruthless executor. Adjacent roles available.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Product Guy / Head of Product</span><span class="c">$100k-1m+</span></summary>
+  <div class="body">Create beautiful and functional products. Have you made games? Have you created slots, casino originals? Experience with prediction markets? One is enough, have good taste and get things done.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Security Guy / Head of Security</span><span class="c">$100k-400k+</span></summary>
+  <div class="body">Smart tech guy needed to take charge of security. Ensure we aren't getting raped from obscure angles such as RTP leaks, vulnerabilities, or other technical bugs. Security-adjacent developer roles available for motivated seniors, leave your normie job and come make millions.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Design Guy / Head of Design</span><span class="c">$100k-1m+</span></summary>
+  <div class="body">Create art. Good at UI/UX with a handle on branding and graphics. Needs the ability to visualise and implement grand products from the ground up with attention to detail and no gayness. Build and scale your own design team under you.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Sentient Guy</span><span class="c">$100k-1m+</span></summary>
+  <div class="body">Open application for other roles. Requirements: must have pulse, preferably 130+ IQ, sentient<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Social Media Manager</span><span class="c">$100k-300k+</span></summary>
+  <div class="body">Represent Duel authentically across Instagram, X, and other socials. This is a very hard role - you must be funnier than all of us combined. No gay or cringe posts allowed.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Memelords + Creatives</span><span class="c">$100k-250k+</span></summary>
+  <div class="body">Chronically online person to make memes and creative material for the Duelverse<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Support Agent</span><span class="c">$80k-200k</span></summary>
+  <div class="body">Overqualified intelligent people looking to step into the world of dealing with the general population, creating better support systems and processes, fixing user issues with diligence and soul, bringing core complaints and problems up to management, and being paid a lot to do it.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">AI Editor + Video Editors</span><span class="c">$100k-300k+</span></summary>
+  <div class="body">Creative with the edits? Able to scour hours of footage for those golden moments? Able to use AI to reshape reality? We need you on the team.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Artist</span><span class="c"></span></summary>
+  <div class="body">Creative artist for Duelverse branding and graphics. Sort of like what's on our landing page. Bonus points if you know the lore.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Data Guy</span><span class="c">$100k-300k</span></summary>
+  <div class="body">Help figure out what the hell is going on. Complete your purpose in life: turning complex data into actionable business insights on a regular basis, providing shareholder value.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Live Games Manager</span><span class="c">$100k-350k+</span></summary>
+  <div class="body">Execute your grand vision of the live games you wish you had when you were a kid. Blackjack, bacarrat, crazy time, monopoly, and much more, but built in truly interesting non-goyim fashion. Take the Duel Blackjack spirit to every game out there. Ideate, plan, and implement with impeccable logistics.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Blackjack Content Director</span><span class="c">$100k-300k</span></summary>
+  <div class="body">Shape the future of Duel Blackjack. Create narratives, plots, chemistry, outrage... Art. Execute our ideas for getting celebrities, insane characters, and bring our wildest ideas to life on gambling's most entertaining stage. An eye for content direction, memelord wizardly, and logistics multitasking is needed.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Influencer/KOL Manager</span><span class="c"></span></summary>
+  <div class="body">Source, vet, and manage influencers aligned with our brand vision. Requirements: must behave and speak like an actual human being. Must have a high level understanding of the crypto/gambling promotion landscape across platforms like Twitter, Twitch and Kick.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Senior Backend Engineer</span><span class="c">$100k-350k</span></summary>
+  <div class="body">Make Duel go brrr. Stack: PHP/Laravel, Node.js, MySQL, Redis, Docker. Vue experience is a plus. Must have experience with independent problem solving and a product-oriented mindset, able to work off of minimal specs and instructions. Must be comfortable working with principles like DRY, KISS, YAGNI and SOLID.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">QA Engineer</span><span class="c">$100k-250k</span></summary>
+  <div class="body">Find the exploits before Sean does. Tech requirements stated in the SWE listing. Test thoroughly end to end, find minute exploits, and constantly obsess over minor product details until everything is pixel perfect.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Assistant/Right Hand Man</span><span class="c">$100k-250k</span></summary>
+  <div class="body">Personal assistant to the founder. Make personal logistics buttery smooth and manage life for a UHNWI.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Sports Marketing Manager</span><span class="c">$100k-250k</span></summary>
+  <div class="body">We have the best sports betting odds in the industry - help us tell the world about it. Lead marketing initiatives across esports and traditional sports, managing on-site and off-site marketing campaigns, partnerships, and promotions through social media. Collaborate with the sportsbook team and provider to execute promotional strategies.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Country Managers (Japan, Mexico, Brazil, Indonesia)</span><span class="c">$100k-200k</span></summary>
+  <div class="body">Localize us for marketing, text, VIP support, and spreading the Word of Duel to your fellow countrymen in a language they can understand. Must have a deep understanding of Gen Z and gambling culture within your specific country.<div class="tags">Remote, Full-time</div></div></details>
+
+  <details><summary><span class="t">Recruiter</span><span class="c">$100k-250k</span></summary>
+  <div class="body">Have experience in recruiting for casinos, tech or online security? Know how to evaluate people qualitatively, instead of being a glorified HR rep sending people to the next token interviewee.<div class="tags">Remote, Full-time</div></div></details>
+
+</div></main>
+
+<footer class="game" aria-label="Crash">
+    <div class="col">
+    <p class="lede gintro">Cash out before it crashes.</p>
+    <div class="dk" id="dk">
+      <div class="panel" id="panel">
+        <div class="hist" id="hist" aria-label="Recent crash points"><span class="hint">Recent crashes</span></div>
+        <div class="lab top" id="labTop">&nbsp;</div>
+        <div class="num idle" id="num" aria-hidden="true">1.00<small>x</small></div>
+        <div class="graph"><canvas id="cv" aria-hidden="true"></canvas><div class="plane" id="plane" aria-hidden="true"><img src="assets/plane.svg" alt="" width="240" height="165" decoding="async"></div><div class="cash-tag" id="cashTag" aria-hidden="true"></div></div>
+        <div class="meta" id="meta"><span class="run" id="runEl">Streak<b id="runVal">0</b></span><span class="nb" id="nb">New best</span><span class="best" id="bestEl">Best<b id="bestVal">-</b></span></div>
+        <button class="go" id="go" type="button">Launch</button>
+      </div>
+      <p class="payoff" id="payoff" aria-hidden="true">Still here? That's the love of the game. <a href="mailto:jobs@duel.com" tabindex="-1">jobs@duel.com</a></p>
+      <div class="sr" id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+    </div>
+    </div>
+</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cv=$('cv'),ctx=cv.getContext('2d'),num=$('num'),go=$('go'),panel=$('panel'),hist=$('hist'),labTop=$('labTop'),
+runEl=$('runEl'),runVal=$('runVal'),bestEl=$('bestEl'),bestVal=$('bestVal'),nb=$('nb'),payoff=$('payoff'),live=$('live'),plane=$('plane'),cashTag=$('cashTag');
+var q=new URLSearchParams(location.search);
+var dbgList=(q.get('crash')||'').split(',').map(parseFloat).filter(function(x){return x>=1}),dbgI=0; // off by default: ?crash=6,2.4,20 forces crash points (cycled)
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function now(){return window.__fakeNow!==undefined?window.__fakeNow:performance.now()}
+function mult(t){return Math.exp(0.462*t+0.0111*t*t)}                       // 2x ~1.45s, 10x ~4.5s, 50x ~7.2s
+function timeFor(m){var c=Math.log(m);return (-0.462+Math.sqrt(0.213444+0.0444*c))/0.0222}
+function crashPoint(){
+  if(dbgList.length)return Math.min(50,Math.max(1.10,dbgList[dbgI++%dbgList.length]));
+  var a=new Uint32Array(1);crypto.getRandomValues(a);var u=a[0]/4294967296;
+  return Math.min(50,Math.max(1.10,Math.floor(100/(1-u))/100));            // 1/(1-U), floored 1.10x, capped 50x
+}
+function fmt(m){return (Math.floor(m*100+1e-9)/100).toFixed(2)}
+function buzz(p){if(!reduce.matches&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+// ---- state
+var state='idle',tv=0,last=0,cp=1,cashed=false,tc=0,mc=1,speed=1.65,rounds=0,run=0,bestV=parseFloat(store('duelCrashBest'))||0,hist5=[],lockUntil=0,raf=0,W=0,H=0,dpr=1,cashAt=0,mode='idle',lastShown='',RUN_GOAL=3,queuedNext=false,nextAt=0,TAP_LOCK=180,GHOST_WATCH=1.65;
+var histArr=[1.87,1.12,3.40,1.24,1.91];
+var PLANE_BASE=-21,PARK_ANG=-13,planeHidden=false,angSm=-13,planeLive=false,parts=[],fxT0=0,fxRaf=0,respawned=true,lastTip=[0,0];
+function showPlane(){planeHidden=false;plane.classList.remove('out');plane.classList.add('on')}
+function hidePlane(fast){planeHidden=true;plane.classList.remove('on','dim');plane.classList.toggle('out',!!fast)}
+function burst(x,y){
+  parts=[];lastTip=[x,y];fxT0=now();
+  if(reduce.matches){cancelAnimationFrame(fxRaf);fxRaf=requestAnimationFrame(fxLoop);return}
+  var cols=['#ff5c73','#ffd1dc','#8b92ff','#ffffff','#b46bd6'];
+  for(var i=0;i<16;i++){var a=Math.random()*6.283,v=60+Math.random()*165;parts.push({k:'s',x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-18,l:380+Math.random()*320,r:1.3+Math.random()*1.9,c:cols[i%cols.length]})}
+  for(var j=0;j<5;j++){var a2=Math.random()*6.283,v2=30+Math.random()*95;parts.push({k:'d',x:x,y:y,vx:Math.cos(a2)*v2,vy:Math.sin(a2)*v2-30,l:520+Math.random()*260,r:2.2+Math.random()*1.8,rot:Math.random()*6.283,vr:(Math.random()-.5)*14,c:j%2?'#7a3a9c':'#a24fb8'})}
+  for(var k=0;k<4;k++){var a3=Math.random()*6.283;parts.push({k:'p',x:x+Math.cos(a3)*3,y:y+Math.sin(a3)*3,vx:Math.cos(a3)*26,vy:Math.sin(a3)*26-14,l:560+Math.random()*180,r:6,c:'#5b4690'})}
+  parts.push({k:'r',x:x,y:y,l:380,r:7});parts.push({k:'f',x:x,y:y,l:170,r:28});
+  cancelAnimationFrame(fxRaf);fxRaf=requestAnimationFrame(fxLoop);
+}
+function drawFx(){
+  if(!parts.length)return;
+  var t=now()-fxT0;
+  parts.forEach(function(q){
+    var u=t/q.l;if(u>=1||u<0)return;var s=t/1000;
+    if(q.k==='f'){var g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*(0.6+u));g.addColorStop(0,'rgba(255,235,240,'+(0.95*(1-u))+')');g.addColorStop(.45,'rgba(255,92,115,'+(0.55*(1-u))+')');g.addColorStop(1,'rgba(255,92,115,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(q.x,q.y,q.r*(0.6+u),0,6.283);ctx.fill();return}
+    if(q.k==='r'){ctx.beginPath();ctx.arc(q.x,q.y,q.r+u*30,0,6.283);ctx.strokeStyle='rgba(255,150,170,'+(0.7*(1-u))+')';ctx.lineWidth=2*(1-u)+.5;ctx.stroke();return}
+    var x=q.x+q.vx*s*(1-u*.35),y=q.y+q.vy*s*(1-u*.35)+ (q.k==='p'?-s*10:s*s*70);
+    if(q.k==='p'){ctx.globalAlpha=.34*(1-u);ctx.beginPath();ctx.arc(x,y,q.r+u*13,0,6.283);ctx.fillStyle=q.c;ctx.fill();ctx.globalAlpha=1;return}
+    if(q.k==='d'){ctx.save();ctx.translate(x,y);ctx.rotate(q.rot+q.vr*s);ctx.globalAlpha=1-u*u;ctx.fillStyle=q.c;ctx.fillRect(-q.r,-q.r*.55,q.r*2,q.r*1.1);ctx.restore();ctx.globalAlpha=1;return}
+    ctx.globalAlpha=1-u;ctx.beginPath();ctx.arc(x,y,q.r*(1-u*.4),0,6.283);ctx.fillStyle=q.c;ctx.fill();ctx.globalAlpha=1;
+  });
+}
+function fxLoop(){
+  var t=now()-fxT0;
+  if(!respawned&&state==='idle'&&t>(reduce.matches?420:640)){respawned=true;angSm=PARK_ANG;planeHidden=false;plane.classList.remove('out');plane.classList.add('fade','on','bob');paint()}
+  if(state==='idle')paint();
+  if(t<760||!respawned){fxRaf=requestAnimationFrame(fxLoop)}else{parts=[];if(state==='idle')paint()}
+}
+function heat(m,cls){
+  if(cls==='crash'||cls==='idle'||mode==='idle'||mode==='crash'){num.style.setProperty('--ns','1');num.style.setProperty('--glow','0');return}
+  var h=Math.min(1,Math.log(Math.max(m,1))/Math.log(10));
+  num.style.setProperty('--ns',(1+0.034*h).toFixed(3));
+  num.style.setProperty('--glow',(h*0.7).toFixed(3));
+}
+function setNum(m,cls){
+  var s=fmt(m);
+  if(s+cls!==lastShown){
+    lastShown=s+cls;
+    var keep=(num.classList.contains('pop')?' pop':'')+(num.classList.contains('won')?' won':'')+(num.classList.contains('shake')?' shake':'');
+    num.className='num'+(cls?' '+cls:'')+keep;
+    num.innerHTML='<span class="nv">'+s+'</span><small>x</small>';
+  }
+  heat(m,cls);
+}
+function say(t){live.textContent=t}
+// ---- canvas
+function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(window.devicePixelRatio||1,3);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);paint()}
+function chartGeom(){
+  var padL=42,padR=16,padT=12,padB=22,w=W-padL-padR,h=H-padT-padB;
+  var idle=mode==='idle',tNow,mNow,xMax,yMax;
+  if(idle){tNow=timeFor(1.9);mNow=mult(tNow);yMax=2;xMax=tNow*1.08}
+  else{tNow=Math.max(tv,.0001);mNow=mult(tNow);yMax=Math.max(2,mNow*1.22);xMax=Math.max(3.2,tNow*1.08)}
+  function xy(t,m){if(m==null)m=mult(t);return [padL+t/xMax*w,padT+h-(m-1)/(yMax-1)*h]}
+  function slope(t){
+    var m=mult(t),mp=m*(0.462+0.0222*t),dx=w/xMax,dy=-(h/(yMax-1))*mp;
+    return {dx:dx,dy:dy,ang:Math.atan2(dy,dx)*57.2958,L:Math.hypot(dx,dy)}
+  }
+  return {padL:padL,padR:padR,padT:padT,padB:padB,w:w,h:h,idle:idle,tNow:tNow,mNow:mNow,xMax:xMax,yMax:yMax,xy:xy,slope:slope}
+}
+function axisTicks(yMax){
+  var cands=[.1,.2,.25,.5,1,2,2.5,5,10,20],best=null,bestScore=99;
+  cands.forEach(function(step){
+    var labs=[1],v=1+step;
+    while(v<=yMax-step*0.08){labs.push(Math.round(v*100)/100);v+=step}
+    var n=labs.length;if(n<3||n>6)return;
+    var score=Math.abs(n-5)+(step===.25||step===2.5?0.25:0);
+    if(score<bestScore){bestScore=score;best=labs}
+  });
+  return best||[1];
+}
+function fmtTick(v){
+  if(v>=10&&Math.abs(v-Math.round(v))<1e-6)return v.toFixed(0)+'x';
+  if(Math.abs(v*10-Math.round(v*10))<1e-6)return v.toFixed(1)+'x';
+  return v.toFixed(2)+'x';
+}
+function drawAxis(G){
+  var ticks=axisTicks(G.yMax);
+  ctx.save();
+  ctx.strokeStyle='rgba(139,146,255,.16)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(G.padL,G.padT+G.h+.5);ctx.lineTo(W-G.padR,G.padT+G.h+.5);ctx.stroke();
+  ctx.font='500 10px '+getComputedStyle(document.body).fontFamily;ctx.textAlign='right';ctx.textBaseline='middle';
+  ticks.forEach(function(v){
+    var y=G.xy(0,v)[1];
+    ctx.strokeStyle='rgba(139,146,255,.08)';ctx.beginPath();ctx.moveTo(G.padL,y+.5);ctx.lineTo(W-G.padR,y+.5);ctx.stroke();
+    ctx.strokeStyle='rgba(139,146,255,.32)';ctx.beginPath();ctx.moveTo(G.padL-5,y+.5);ctx.lineTo(G.padL,y+.5);ctx.stroke();
+    ctx.fillStyle='rgba(196,202,232,.62)';
+    if(v===1){ctx.textBaseline='top';ctx.fillText(fmtTick(v),G.padL-8,y+5);ctx.textBaseline='middle'}
+    else ctx.fillText(fmtTick(v),G.padL-8,y);
+  });
+  ctx.restore();
+}
+function drawPlayer(cx,cy){
+  ctx.save();
+  ctx.beginPath();ctx.arc(cx,cy,9,0,6.283);ctx.fillStyle='#7b849e';ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle='#eef0f8';
+  ctx.beginPath();ctx.arc(cx,cy-2.6,2.35,0,6.283);ctx.fill();
+  ctx.beginPath();ctx.moveTo(cx-4.2,cy+6.6);ctx.quadraticCurveTo(cx-4.1,cy+1.6,cx,cy+1.4);ctx.quadraticCurveTo(cx+4.1,cy+1.6,cx+4.2,cy+6.6);ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+function segHitsRect(x1,y1,x2,y2,rx,ry,rw,rh){
+  function inR(x,y){return x>=rx&&x<=rx+rw&&y>=ry&&y<=ry+rh}
+  if(inR(x1,y1)||inR(x2,y2))return true;
+  function hit(a,b,c,d,e,f,g,h){var den=(d-b)*(g-e)-(c-a)*(h-f);if(!den)return false;var t=((f-b)*(g-e)-(e-a)*(h-f))/den,u=((f-b)*(c-a)-(e-a)*(d-b))/den;return t>=0&&t<=1&&u>=0&&u<=1}
+  var x3=rx+rw,y3=ry+rh;
+  return hit(x1,y1,x2,y2,rx,ry,x3,ry)||hit(x1,y1,x2,y2,x3,ry,x3,y3)||hit(x1,y1,x2,y2,x3,y3,rx,y3)||hit(x1,y1,x2,y2,rx,y3,rx,ry);
+}
+function placeCashTag(cx,cy,G,pts){
+  var tw=cashTag.offsetWidth,th=cashTag.offsetHeight;if(!tw||!th)return;
+  var r=9,gap=8,pad=3,pl=0,pt=0,pr=0,pb=0,hitPlane=!planeHidden&&plane.classList.contains('on');
+  if(hitPlane){var box=plane.getBoundingClientRect(),gbox=cv.getBoundingClientRect();pl=box.left-gbox.left+8;pt=box.top-gbox.top+8;pr=box.right-gbox.left-8;pb=box.bottom-gbox.top-8}
+  function hitsCurve(x,y){
+    var rx=x-pad,ry=y-pad,rw=tw+pad*2,rh=th+pad*2,i;
+    if(!pts)return false;
+    for(i=1;i<pts.length;i++)if(segHitsRect(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1],rx,ry,rw,rh))return true;
+    return false;
+  }
+  function hard(x,y){
+    if(x<4||y<4||x+tw>W-4||y+th>H-4)return false;
+    if(x<G.padL-1)return false;
+    if(hitsCurve(x,y))return false;
+    return true;
+  }
+  function soft(x,y){return !hitPlane||(x+tw<pl||x>pr||y+th<pt||y>pb)}
+  var up=cy-r-gap-th, left=cx-r-gap-tw, right=cx+r+gap;
+  var cands=[
+    [left,up],
+    [G.padL,up],
+    [cx-tw/2,up],
+    [right,up],
+    [left,cy-th-4],
+    [G.padL,cy-th-4],
+    [right,cy-th-4]
+  ];
+  var chosen=null,i,fallback=null;
+  for(i=0;i<cands.length;i++){
+    if(!hard(cands[i][0],cands[i][1]))continue;
+    if(!fallback)fallback=cands[i];
+    if(soft(cands[i][0],cands[i][1])){chosen=cands[i];break}
+  }
+  if(!chosen)chosen=fallback;
+  if(!chosen){
+    var x=Math.max(G.padL,Math.min(W-4-tw,left));
+    var y=Math.max(4,Math.min(Math.max(4,up),H-4-th));
+    chosen=[x,y];
+  }
+  cashTag.style.transform='translate3d('+chosen[0].toFixed(1)+'px,'+chosen[1].toFixed(1)+'px,0)';
+}
+function paint(){
+  ctx.clearRect(0,0,W,H);
+  var G=chartGeom(),tNow=G.tNow,idle=G.idle,N=96,pts=[];
+  for(var i=0;i<=N;i++){var ti=tNow*i/N;var p=G.xy(ti);pts.push([p[0],p[1],ti])}
+  drawAxis(G);
+  var crash=mode==='crash',tipCol=crash?'#ff5c73':'#8b92ff';
+  var g=ctx.createLinearGradient(0,G.padT,0,G.padT+G.h);g.addColorStop(0,idle?'rgba(91,99,255,.10)':'rgba(91,99,255,.22)');g.addColorStop(1,'rgba(91,99,255,0)');
+  ctx.beginPath();ctx.moveTo(pts[0][0],G.padT+G.h);pts.forEach(function(p){ctx.lineTo(p[0],p[1])});ctx.lineTo(pts[N][0],G.padT+G.h);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+  function seg(from,to,alpha,wd){ctx.beginPath();var st=false;pts.forEach(function(p){if(p[2]>=from-1e-9&&p[2]<=to+1e-9){st?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);st=true}});ctx.globalAlpha=alpha;ctx.lineWidth=wd;ctx.stroke();ctx.globalAlpha=1}
+  ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#5b63ff';
+  if(idle){ctx.setLineDash([2,7]);seg(0,tNow,.6,2);ctx.setLineDash([])}
+  else{
+    var heat=Math.min(1,Math.log(Math.max(G.mNow,1))/Math.log(10));
+    ctx.shadowColor='#5b63ff';ctx.shadowBlur=10+16*heat;
+    if(cashed){seg(0,tc,1,3);ctx.shadowBlur=0;seg(tc,tNow,.38,2.5)}else{seg(0,tNow,1,3)}
+    ctx.shadowBlur=0;
+    if(crash){var e=pts[N];ctx.beginPath();ctx.arc(e[0],e[1],4,0,6.283);ctx.fillStyle=tipCol;ctx.shadowColor=tipCol;ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0}
+    if(cashed){
+      var cxy=G.xy(tc,mc),cx=cxy[0],cy=cxy[1],age=now()-cashAt;
+      if(age<500&&!reduce.matches){ctx.beginPath();ctx.arc(cx,cy,10+age/500*14,0,6.283);ctx.strokeStyle='rgba(52,216,137,'+(0.55*(1-age/500))+')';ctx.lineWidth=1.5;ctx.stroke()}
+      drawPlayer(cx,cy);
+      placeCashTag(cx,cy,G,pts);
+    }
+  }
+  if(!planeHidden){
+    var px,py,ang,dim=false;
+    if(idle||mode==='crash'){var o=G.xy(0,1);px=o[0]+16;py=o[1]-4;ang=PARK_ANG}
+    else{
+      var sl=G.slope(tNow),L=sl.L,tip=pts[N];
+      px=tip[0]-sl.dx/L*9+sl.dy/L*4;py=tip[1]-sl.dy/L*9-sl.dx/L*4;ang=sl.ang;dim=cashed;
+      angSm=planeLive?angSm+(ang-angSm)*.2:ang;planeLive=true;ang=angSm}
+    if(idle||mode==='crash'){angSm=ang;planeLive=false}
+    plane.style.transform='translate3d('+px.toFixed(2)+'px,'+py.toFixed(2)+'px,0) rotate('+(ang-PLANE_BASE).toFixed(2)+'deg)';
+    plane.classList.toggle('dim',dim);
+  }
+  drawFx();
+}
+function tipXY(){return chartGeom().xy(Math.max(tv,.0001))}
+// ---- history strip
+function renderHist(fresh){
+  hist.innerHTML='';
+  if(!histArr.length){hist.innerHTML='<span class="hint">Recent crashes</span>';return}
+  histArr.forEach(function(v,i){var s=document.createElement('span');s.className='h'+(v>=10?' hot':v>=2?' hi':'')+(fresh&&i===0?' in':'');s.textContent=v.toFixed(2)+'x';s.style.opacity=Math.max(.55,1-i*.1);hist.appendChild(s)})
+}
+// ---- loop
+function tick(){
+  if(state!=='run'&&state!=='ghost')return;
+  var t=now(),dt=Math.min((t-last)/1000,.25);last=t;
+  tv+=dt*(state==='ghost'?speed:1);
+  var m=mult(tv);
+  if(m>=cp){tv=timeFor(cp);crash();return}
+  mode=cashed?'ghost':'run';
+  setNum(m,'');paint();raf=requestAnimationFrame(tick);
+}
+var lockGen=0;
+function lock(ms){
+  var g=++lockGen;
+  lockUntil=now()+ms;go.classList.add('wait');go.classList.remove('idle');
+  setTimeout(function(){
+    if(g!==lockGen)return;
+    go.classList.remove('wait');
+    if(state==='idle'&&!queuedNext)go.classList.add('idle');
+  },ms);
+}
+function maybeAutoLaunch(){
+  if(!queuedNext||state!=='idle')return;
+  if(now()<nextAt){requestAnimationFrame(maybeAutoLaunch);return}
+  queuedNext=false;launch(true);lock(TAP_LOCK);
+}
+function showPayoff(){panel.classList.add('glow');payoff.classList.add('show');payoff.setAttribute('aria-hidden','false');payoff.querySelector('a').removeAttribute('tabindex')}
+function setRun(v,cls){
+  run=v;runVal.textContent=v;runEl.className='run'+(cls?' '+cls:'');
+  if(cls)setTimeout(function(){runEl.className='run'},1500);
+}
+function launch(force){
+  if(!force&&now()<lockUntil)return;
+  queuedNext=false;speed=GHOST_WATCH;
+  cp=crashPoint();state='run';cashed=false;mode='run';tv=0;last=now();lastShown='';
+  labTop.className='lab top';labTop.innerHTML='&nbsp;';cashTag.classList.remove('on');cashTag.textContent='';
+  num.classList.remove('won','pop','shake');
+  setNum(1,'');go.textContent='Cash out';go.classList.add('cash');go.classList.remove('wait','idle');
+  respawned=true;parts=[];plane.classList.remove('bob','out');plane.classList.add('fade');showPlane();angSm=PARK_ANG;planeLive=true;
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+}
+function cash(){
+  var m=Math.min(mult(tv),cp);
+  if(m>=cp){tv=timeFor(cp);crash();return}
+  cashed=true;tc=tv;mc=m;cashAt=now();state='ghost';
+  var shown=fmt(m);
+  cashTag.classList.remove('on');void cashTag.offsetWidth;cashTag.textContent=shown+'x';cashTag.classList.add('on');
+  labTop.className='lab top';labTop.innerHTML='&nbsp;';
+  num.classList.remove('pop','won');void num.offsetWidth;num.classList.add('pop','won');
+  setTimeout(function(){num.classList.remove('won')},reduce.matches?80:320);
+  setRun(run+1,'up');
+  if(m>bestV){var firstEver=bestV===0;bestV=m;store('duelCrashBest',String(m));bestVal.textContent=shown+'x';
+    if(!firstEver){bestEl.className='best up';nb.classList.remove('on');void nb.offsetWidth;nb.classList.add('on');setTimeout(function(){bestEl.className='best';nb.classList.remove('on')},1700)}}
+  buzz(14);say('Cashed out at '+shown+' times');
+  go.textContent='Launch';go.classList.remove('cash','wait','idle');
+  if(run>=RUN_GOAL||m>=10)showPayoff();
+}
+function crash(){
+  cancelAnimationFrame(raf);var was=state;state='idle';mode='crash';planeHidden=true;
+  histArr.unshift(cp);histArr=histArr.slice(0,6);renderHist(true);
+  setNum(cp,'crash');paint();
+  labTop.className='lab top crash';labTop.textContent='Crashed';
+  if(!reduce.matches){num.classList.remove('shake');void num.offsetWidth;num.classList.add('shake');panel.classList.remove('shake');void panel.offsetWidth;panel.classList.add('shake')}
+  if(!cashed){ if(run>0){setRun(0,'snap')} buzz([30,40,30]);say('Crashed at '+fmt(cp)+' times') } else {say('Crashed at '+fmt(cp)+' times, after you cashed out')}
+  rounds++;go.textContent='Launch';go.classList.remove('cash');
+  respawned=false;plane.classList.remove('bob');hidePlane(!reduce.matches);
+  (function(){var ptip=tipXY();burst(ptip[0],ptip[1])})();
+  if(queuedNext){lock(reduce.matches?80:240);nextAt=now()+(reduce.matches?60:200);requestAnimationFrame(maybeAutoLaunch)}
+  else lock(TAP_LOCK);
+  if(rounds>=10)showPayoff();
+}
+go.addEventListener('click',function(){act()});
+function act(){
+  if(state==='run'){if(now()<lockUntil)return;cash()}
+  else if(state==='ghost'){
+    if(queuedNext)return;
+    queuedNext=true;
+    var remain=Math.max(0.04,timeFor(cp)-tv);
+    speed=remain/0.30;
+  }
+  else launch();
+}
+document.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+  if(e.code!=='Space'&&e.key!==' ')return;
+  var t=e.target;if(t&&(t.tagName==='A'||t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  e.preventDefault();act();
+});
+document.addEventListener('visibilitychange',function(){last=now()});
+window.addEventListener('resize',size);
+if(window.ResizeObserver)new ResizeObserver(size).observe(cv);
+if(bestV>0)bestVal.textContent=fmt(bestV)+'x';
+labTop.className='lab top ready';labTop.textContent='Ready';plane.classList.add('on','bob');go.classList.add('idle');
+renderHist();size();
+})();
+</script>
+</body>
+</html>
